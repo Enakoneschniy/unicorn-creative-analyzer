@@ -4,8 +4,9 @@ compatibility_date = "2026-05-01"
 
 # why: Static Assets — single Worker serves both API and frontend.
 # One deploy, one URL, no CORS, no separate Pages project.
+# directory points at Vite's build output (web/ → dist/ via `npm run build`).
 [assets]
-directory = "./public"
+directory = "./dist"
 binding = "ASSETS"
 
 # Secrets (set via `wrangler secret put GEMINI_API_KEY`):

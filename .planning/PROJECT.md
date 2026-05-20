@@ -16,23 +16,24 @@ Built as a paid technical assessment for Unicorn Pro — deliverables are a publ
 
 <!-- Shipped and confirmed valuable. -->
 
-- ✓ **DRIVE-01**: Download public Google Drive file from share-URL — verified on all 6 reference creatives (initialization phase)
-- ✓ **DRIVE-02**: Detect MIME type via magic-bytes when Drive returns generic content-type — phase 0
-- ✓ **DRIVE-03**: Cloudflare Worker scaffold with Static Assets binding (single deploy, single URL) — phase 0
+- ✓ **DRIVE-01**: Download public Google Drive file from share-URL — verified on all 6 reference creatives (Phase 0)
+- ✓ **DRIVE-02**: Detect MIME type via magic-bytes when Drive returns generic content-type — Phase 0
+- ✓ **DRIVE-03**: Cloudflare Worker scaffold with Static Assets binding (single deploy, single URL) — Phase 0
+- ✓ **ANL-01**: `POST /api/analyze` accepts `{ url }`, validates with Zod, returns `{ person, transcript }` — Phase 1
+- ✓ **ANL-02**: Single Gemini call (Files API + structured output) returns both person params and transcript — Phase 1
+- ✓ **ANL-03**: Prompt enforces rules — only person *in focus*, ignore background figures — Phase 1 (SYSTEM_INSTRUCTION rule 1)
+- ✓ **ANL-04**: Null person when nobody in frame; null transcript for image/silence; transcript in original language — Phase 1 (verified on 6 reference creatives, image probe → transcript:null)
+- ✓ **ANL-05**: Single-source `PERSON_FIELDS` const drives Zod + Gemini `responseSchema` + system instruction — Phase 1
+- ✓ **UI-01 (in progress)**: Frontend renders person params as a table and transcript as a block; React 19 + Vite scaffold green, smoke-tested locally — Phase 2 (pending: end-to-end browser test on the 6 URLs)
 
 ### Active
 
 <!-- Current scope. Building toward these. -->
 
-- [ ] **API-01**: `POST /api/analyze` accepts `{ url }`, validates with Zod, returns `{ person, transcript }`
-- [ ] **GEMINI-01**: Single Gemini call (Files API + structured output) returns both person params and transcript
-- [ ] **GEMINI-02**: Prompt enforces rules — only person *in focus*, ignore background figures; empty/null person when no one is in frame; transcript in original language; null transcript when no speech
-- [ ] **GEMINI-03**: `responseSchema` guarantees JSON shape (7 person params + transcript)
-- [ ] **SCHEMA-01**: Zod schema mirrors the 7 person parameters once the customer confirms the exact list (currently placeholder fields)
-- [ ] **UI-01**: Frontend renders person params as a table and transcript as a block; loading + error states; raw JSON details
+- [ ] **UI-01-verify**: Open SPA in a browser against `wrangler dev` and run a real submit through the form for at least one image and one video; capture screenshot for the README test table
 - [ ] **DEPLOY-01**: Public URL on Cloudflare Workers (`*.workers.dev`) with `GEMINI_API_KEY` set as secret
 - [ ] **README-01**: README covers architecture decisions, AI tool usage, "what next with +5 hours", per-file test results
-- [ ] **TEST-01**: All 6 reference creatives analyzed end-to-end; failures documented honestly
+- [ ] **TEST-01**: All 6 reference creatives analyzed end-to-end against the deployed URL; failures documented honestly
 
 ### Out of Scope
 
@@ -78,6 +79,9 @@ Built as a paid technical assessment for Unicorn Pro — deliverables are a publ
 | Zod schema mirrors Gemini `responseSchema` | Belt-and-suspenders: Gemini guarantees shape, Zod validates at runtime | — Pending |
 | Wrangler 4 + Node 24 LTS (forced Node upgrade) | Wrangler 4 hard-requires Node 22+; one-time `.nvmrc` lock for reproducibility | ✓ Good |
 | Magic-bytes MIME sniff over declared `Content-Type` | Drive often returns `application/octet-stream`; correct MIME is required for Gemini | ✓ Good (validated on 6 files) |
+| Single source of truth for 7 person fields (`PERSON_FIELDS` const in `src/schema.ts`) | Customer hasn't confirmed final list; one const drives Zod + Gemini `responseSchema` + system instruction. Rename = one-line change. | ✓ Good (Phase 1 ANL-05 verified) |
+| Single Gemini call wired via Files API + 2 s × 15 polling for video | Phase 1 D-09..D-11 — one code path for image and video; cleanup skipped (auto-expires 48 h). | ✓ Good (6/6 reference creatives 200 OK end-to-end) |
+| Frontend = **React 19 + Vite** (was vanilla HTML/JS — corrected mid-build) | Customer assignment table explicitly requires modern framework. Original kickoff doc said vanilla was OK, conflict found and resolved in favour of customer spec. React is in author's strong stack. | ✓ Good (Phase 2 — SPA builds to `dist/`, smoke-test green) |
 
 ## Evolution
 

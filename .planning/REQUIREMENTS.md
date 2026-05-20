@@ -23,7 +23,7 @@ Requirements for the test assessment deliverable. Each maps to roadmap phases.
 
 ### Frontend (UI)
 
-- [ ] **UI-01**: Web UI accepts a Drive URL, calls `/api/analyze`, renders person parameters as a table and transcript as a code block. Loading and error states present. Raw JSON in a collapsible `<details>`.
+- [ ] **UI-01**: Web UI accepts a Drive URL, calls `/api/analyze`, renders person parameters as a table and transcript as a code block. Loading and error states present. Raw JSON in a collapsible `<details>`. **Stack: React 19 + Vite + TypeScript** per customer assignment table (modern framework required).
 
 ### Ship (SHIP)
 

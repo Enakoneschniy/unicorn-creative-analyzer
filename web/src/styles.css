@@ -73,6 +73,11 @@ input[type='url']:focus {
   box-shadow: 0 0 0 3px rgba(45, 108, 223, 0.18);
 }
 
+input[type='url']:disabled {
+  background: #f8f8f8;
+  opacity: 0.7;
+}
+
 button {
   padding: 0.7rem 1rem;
   background: var(--accent);
@@ -90,45 +95,46 @@ button:disabled {
   cursor: not-allowed;
 }
 
-#status {
+.status-row {
   min-height: 1.25rem;
   color: var(--muted);
   font-size: 0.95rem;
 }
 
-#status.error {
+.status-row .error {
   color: var(--error);
 }
 
-#result {
+.result {
   margin-top: 1.5rem;
 }
 
-#result h2 {
+.result h2 {
   font-size: 1.1rem;
   margin: 1.25rem 0 0.5rem 0;
 }
 
-table {
+.person-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.95rem;
 }
 
-th,
-td {
+.person-table th,
+.person-table td {
   text-align: left;
   padding: 0.5rem 0.75rem;
   border-bottom: 1px solid var(--border);
 }
 
-th {
+.person-table th {
   width: 38%;
   color: var(--muted);
   font-weight: 600;
 }
 
-pre {
+.transcript,
+details pre {
   background: var(--code-bg);
   padding: 0.85rem;
   border-radius: 8px;
@@ -136,6 +142,13 @@ pre {
   font-size: 0.85rem;
   white-space: pre-wrap;
   word-break: break-word;
+  margin: 0;
+}
+
+.transcript.empty,
+.empty {
+  color: var(--muted);
+  font-style: italic;
 }
 
 details {

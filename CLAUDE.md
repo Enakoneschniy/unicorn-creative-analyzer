@@ -28,7 +28,14 @@ Technology stack not yet documented. Will populate after codebase mapping or fir
 <!-- GSD:conventions-start source:CONVENTIONS.md -->
 ## Conventions
 
-Conventions not yet established. Will populate as patterns emerge during development.
+- **TypeScript strict + noUncheckedIndexedAccess** — every array index returns `T | undefined`; guard all subscripts.
+- **No `any`** — if unavoidable, add a `// why:` comment explaining the exception.
+- **Structured `console.log`** — always pass a string event key plus a plain-object payload: `console.log('module.event', { key: value })`. Never interpolate values into the key string.
+- **Single-source-of-truth for PERSON_FIELDS** — all downstream consumers (Zod schema, Gemini responseSchema, system instruction) derive from the `PERSON_FIELDS` const in `src/schema.ts`. Do not duplicate field names elsewhere.
+- **No SDK for Gemini** — use `fetch` directly against the REST API. Keep the implementation in `src/gemini.ts`.
+- **Single Gemini call per analysis** — upload once, poll if needed, call `generateContent` once. No retry loops or multi-pass strategies.
+- **Env vars via Wrangler only** — `GEMINI_API_KEY` via `wrangler secret` / `.dev.vars`. No `process.env` reads; the Worker runtime passes secrets through the `Env` binding.
+- **ESLint + Prettier**: deferred — out of scope for the 2026-05-22 time-budget delivery. The repo ships without a linting config; this will be addressed post-submission if the project continues.
 <!-- GSD:conventions-end -->
 
 <!-- GSD:architecture-start source:ARCHITECTURE.md -->

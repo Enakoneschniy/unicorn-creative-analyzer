@@ -76,10 +76,24 @@ async function resolveInterstitial(html: string, prev: Response): Promise<DriveF
     throw new DriveError('Drive interstitial: form action not found (file may not be public)', 502);
   }
 
-  const url = new URL(decodeEntities(actionMatch[1]));
+  // why: new URL(relative) throws TypeError if the action is a relative path
+  //      (e.g. /download?id=...). Drive currently returns absolute URLs but
+  //      this is not contractual — resolve against the usercontent base to be safe.
+  let url: URL;
+  try {
+    url = new URL(decodeEntities(actionMatch[1]));
+  } catch {
+    url = new URL(
+      decodeEntities(actionMatch[1]),
+      'https://drive.usercontent.google.com',
+    );
+  }
   for (const tag of html.match(/<input[^>]*type="hidden"[^>]*>/gi) ?? []) {
     const name = tag.match(/name="([^"]+)"/i)?.[1];
-    const value = tag.match(/value="([^"]+)"/i)?.[1];
+    // why: [^"]* (not [^"]+) matches empty-string value="" — Drive's virus-scan
+    //      form can include sentinel inputs with empty values that are required
+    //      params on the confirm URL. Dropping them causes a non-binary response.
+    const value = tag.match(/value="([^"]*)"/i)?.[1];
     if (name && value !== undefined) {
       url.searchParams.set(name, decodeEntities(value));
     }
@@ -140,7 +154,11 @@ async function finalizeResponse(response: Response): Promise<DriveFile> {
 
 function sniffContentType(buffer: ArrayBuffer): string | null {
   if (buffer.byteLength < 12) return null;
-  const v = new Uint8Array(buffer, 0, 16);
+  // why: clamp view to actual buffer size — all probes read at most index 11,
+  //      so a buffer of 12-15 bytes is safe. Without the clamp, the Uint8Array
+  //      constructor throws RangeError when byteOffset + length > byteLength.
+  const viewLen = Math.min(16, buffer.byteLength);
+  const v = new Uint8Array(buffer, 0, viewLen);
 
   // JPEG  FF D8 FF
   if (v[0] === 0xff && v[1] === 0xd8 && v[2] === 0xff) return 'image/jpeg';

@@ -296,6 +296,15 @@ form.analyze-form {
   transform: translateY(1px);
 }
 
+/* ─── Status region — persistent aria-live wrapper ───────────────────────── */
+/* why: empty block takes no visible space; min-height:0 prevents a layout gap
+   when no status message is rendered. The wrapper must remain in the DOM
+   (not conditionally mounted) so the browser registers it as a live region
+   before the first announcement fires. */
+.status-region:empty {
+  display: none;
+}
+
 /* ─── Status row (loading / error) ────────────────────────────────────────── */
 
 .status {
@@ -351,7 +360,10 @@ form.analyze-form {
   color: var(--color-ink);
 }
 
-.section-heading + .section-heading-wrap {
+/* why: the original adjacent-sibling selector (.section-heading + .section-heading-wrap)
+   never matched — .section-heading is a child of a wrapper div, not a sibling of
+   .section-heading-wrap. Apply margin-top directly on the wrapper instead. */
+.section-heading-wrap {
   margin-top: var(--space-6);
 }
 

@@ -221,7 +221,17 @@ async function waitForActive(file: UploadedFile, apiKey: string): Promise<Upload
         mapUpstreamStatus(response.status),
       );
     }
-    current = (await response.json()) as UploadedFile;
+    // why: cast through Partial first so TypeScript does not assume state is
+    //      present. A 200 response with missing state field (service degradation)
+    //      would otherwise loop silently to timeout, masking the real failure.
+    const polled = (await response.json()) as Partial<UploadedFile>;
+    if (typeof polled.state !== 'string') {
+      throw new GeminiError(
+        `Files API poll returned response without state field at attempt ${attempt}`,
+        502,
+      );
+    }
+    current = polled as UploadedFile;
   }
 
   // Exhausted all attempts — 504 per D-13d.
@@ -301,11 +311,12 @@ async function callGenerateContent(file: UploadedFile, apiKey: string): Promise<
   try {
     return JSON.parse(text) as unknown;
   } catch (parseErr) {
+    // why: raw text already logged above (500-char slice). Embedding the engine
+    //      error message in GeminiError.message would re-expose a snippet of the
+    //      raw Gemini body in wrangler tail, circumventing the 500-char guard.
     console.warn('gemini.parse.fail', { stage: 'json', text: text.slice(0, 500) });
-    throw new GeminiError(
-      `Gemini response was not valid JSON: ${parseErr instanceof Error ? parseErr.message : 'parse error'}`,
-      502,
-    );
+    void parseErr; // acknowledged — raw text is the useful artifact, not the JS parse message
+    throw new GeminiError('Gemini response was not valid JSON', 502);
   }
 }
 

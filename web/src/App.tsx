@@ -45,12 +45,18 @@ export function App() {
           disabled={status.kind === 'loading'}
         />
 
-        {status.kind === 'loading' && (
-          <p className="status is-loading">Analyzing creative…</p>
-        )}
-        {status.kind === 'error' && (
-          <p className="status is-error">Error: {status.message}</p>
-        )}
+        {/* why: persistent aria-live wrapper must exist from initial render so
+            the browser registers it as a live region before content is injected.
+            Mounting it only when status changes means screen readers miss the
+            first announcement. aria-atomic="true" reads the whole region at once. */}
+        <div aria-live="polite" aria-atomic="true" className="status-region">
+          {status.kind === 'loading' && (
+            <p className="status is-loading">Analyzing creative…</p>
+          )}
+          {status.kind === 'error' && (
+            <p className="status is-error">Error: {status.message}</p>
+          )}
+        </div>
       </section>
 
       {status.kind === 'ok' && (

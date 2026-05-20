@@ -83,8 +83,26 @@ The person object must contain exactly these ${PERSON_FIELDS.length} string-or-n
 Output only the JSON object matching the response schema. No prose, no markdown, no explanation.`;
 
 // ─── 6. analyzeRequestSchema (preserved — src/index.ts imports this) ─────────
+// why: z.string().url() accepts any scheme (ftp://, data:, etc.). The .refine()
+//      closes the gap between the validation boundary and the actual constraint —
+//      only drive.google.com and drive.usercontent.google.com are valid inputs.
+//      Failures downstream at extractFileId still return 400, but this surfaces
+//      a clearer message at the Zod layer and adds defense-in-depth.
 export const analyzeRequestSchema = z.object({
-  url: z.string().url(),
+  url: z
+    .string()
+    .url()
+    .refine(
+      (u) => {
+        try {
+          const h = new URL(u).hostname;
+          return h === 'drive.google.com' || h === 'drive.usercontent.google.com';
+        } catch {
+          return false;
+        }
+      },
+      { message: 'URL must be a Google Drive share link.' },
+    ),
 });
 
 export type AnalyzeRequestInput = z.infer<typeof analyzeRequestSchema>;

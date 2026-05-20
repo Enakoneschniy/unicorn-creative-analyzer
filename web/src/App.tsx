@@ -37,35 +37,59 @@ export function App() {
   }
 
   return (
-    <main>
-      <header>
-        <h1>Creative Analyzer</h1>
-        <p className="subtitle">Аналіз креативу з Google Drive через Gemini AI.</p>
+    <div className="page">
+      <div className="brand">Unicorn Pro · internal tool</div>
+
+      <header className="hero">
+        <h1>
+          Creative <span className="accent">Analyzer*</span>
+        </h1>
+        <p>
+          Paste a public Google Drive URL of an ad creative — image or short
+          video — and get a structured analysis of the person in focus and the
+          spoken transcript. Powered by Gemini.
+        </p>
       </header>
 
-      <AnalyzeForm onSubmit={handleSubmit} disabled={status.kind === 'loading'} />
+      <section className="card" aria-label="Analyze a creative">
+        <AnalyzeForm
+          onSubmit={handleSubmit}
+          disabled={status.kind === 'loading'}
+        />
 
-      <section className="status-row" aria-live="polite">
-        {status.kind === 'loading' && <span>Analyzing…</span>}
+        {status.kind === 'loading' && (
+          <p className="status is-loading">Analyzing creative…</p>
+        )}
         {status.kind === 'error' && (
-          <span className="error">Error: {status.message}</span>
+          <p className="status is-error">Error: {status.message}</p>
         )}
       </section>
 
       {status.kind === 'ok' && (
-        <section className="result">
-          <h2>Параметри людини</h2>
-          <PersonTable person={status.data.person} />
+        <section className="card" aria-label="Analysis result">
+          <div>
+            <h2 className="section-heading">Person in focus</h2>
+            <PersonTable person={status.data.person} />
+          </div>
 
-          <h2>Транскрипт</h2>
-          <TranscriptBlock transcript={status.data.transcript} />
+          <div className="section-heading-wrap">
+            <h2 className="section-heading">Transcript</h2>
+            <TranscriptBlock transcript={status.data.transcript} />
+          </div>
 
-          <details>
+          <details className="raw-details">
             <summary>Raw JSON</summary>
-            <pre>{JSON.stringify(status.data, null, 2)}</pre>
+            <pre className="raw-json">
+              {JSON.stringify(status.data, null, 2)}
+            </pre>
           </details>
         </section>
       )}
-    </main>
+
+      <footer className="footnote">
+        <span>* Built for the Unicorn Pro performance-marketing team.</span>
+        <span>Single Gemini call · Cloudflare Workers · React + Vite</span>
+      </footer>
+    </div>
   );
 }

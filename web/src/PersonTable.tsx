@@ -9,7 +9,10 @@ interface Props {
 export function PersonTable({ person }: Props) {
   if (!person) {
     return (
-      <p className="empty">У кадрі немає людини у фокусі.</p>
+      <p className="empty-person">
+        No person in focus — the creative may be a product shot, scenery, or
+        text-only.
+      </p>
     );
   }
 
@@ -18,12 +21,17 @@ export function PersonTable({ person }: Props) {
   return (
     <table className="person-table">
       <tbody>
-        {rows.map(([key, value]) => (
-          <tr key={key}>
-            <th>{formatLabel(key)}</th>
-            <td>{value == null ? '—' : String(value)}</td>
-          </tr>
-        ))}
+        {rows.map(([key, value]) => {
+          const isNull = value == null;
+          return (
+            <tr key={key}>
+              <th scope="row">{formatLabel(key)}</th>
+              <td className={isNull ? 'is-null' : undefined}>
+                {isNull ? '—' : String(value)}
+              </td>
+            </tr>
+          );
+        })}
       </tbody>
     </table>
   );

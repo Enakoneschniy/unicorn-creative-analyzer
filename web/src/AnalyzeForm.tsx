@@ -16,20 +16,23 @@ export function AnalyzeForm({ onSubmit, disabled = false }: Props) {
   }
 
   return (
-    <form onSubmit={handleSubmit} autoComplete="off">
-      <label htmlFor="drive-url">Google Drive URL</label>
-      <input
-        id="drive-url"
-        name="url"
-        type="url"
-        required
-        placeholder="https://drive.google.com/file/d/.../view"
-        value={url}
-        onChange={(e) => setUrl(e.target.value)}
-        disabled={disabled}
-      />
-      <button type="submit" disabled={disabled}>
-        {disabled ? 'Аналізуємо…' : 'Аналізувати'}
+    <form onSubmit={handleSubmit} className="analyze-form" autoComplete="off">
+      <div className="field">
+        <label htmlFor="drive-url">Google Drive URL</label>
+        <input
+          id="drive-url"
+          name="url"
+          type="url"
+          required
+          placeholder="https://drive.google.com/file/d/…/view"
+          value={url}
+          onChange={(e) => setUrl(e.target.value)}
+          disabled={disabled}
+          spellCheck={false}
+        />
+      </div>
+      <button type="submit" className="btn btn-primary" disabled={disabled}>
+        {disabled ? 'Analyzing…' : 'Analyze'}
       </button>
     </form>
   );

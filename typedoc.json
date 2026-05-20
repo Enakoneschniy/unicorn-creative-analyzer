@@ -1,0 +1,32 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": [
+    "src/index.ts",
+    "src/handlers/analyze.ts",
+    "src/domain/person.ts",
+    "src/domain/prompt.ts",
+    "src/domain/request.ts",
+    "src/adapters/drive.ts",
+    "src/adapters/gemini.ts",
+    "src/errors/http.ts",
+    "src/env.ts"
+  ],
+  "out": "docs",
+  "tsconfig": "./tsconfig.json",
+  "name": "Creative Analyzer",
+  "includeVersion": true,
+  "readme": "README.md",
+  "githubPages": false,
+  "navigationLinks": {
+    "Repository": "https://github.com/Enakoneschniy/unicorn-creative-analyzer"
+  },
+  "categorizeByGroup": true,
+  "sort": ["source-order"],
+  "excludePrivate": true,
+  "excludeInternal": true,
+  "validation": {
+    "notExported": false,
+    "invalidLink": true,
+    "notDocumented": false
+  }
+}

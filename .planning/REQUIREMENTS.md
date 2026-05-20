@@ -23,11 +23,20 @@ Requirements for the test assessment deliverable. Each maps to roadmap phases.
 
 ### Frontend (UI)
 
-- [ ] **UI-01**: Web UI accepts a Drive URL, calls `/api/analyze`, renders person parameters as a table and transcript as a code block. Loading and error states present. Raw JSON in a collapsible `<details>`. **Stack: React 19 + Vite + TypeScript** per customer assignment table (modern framework required).
+- [x] **UI-01**: Web UI accepts a Drive URL, calls `/api/analyze`, renders person parameters as a table and transcript on a dark code surface. Loading / error / empty / success states. Raw JSON in a collapsible `<details>`. **Stack: React 19 + Vite + TypeScript** per the customer's "modern framework" assignment table.
+
+### Quality (QUAL)
+
+Added during Phase 2.5 (quality hardening) — the project would not be shipped without these even though the assignment did not name them explicitly. They capture the "Senior thinking" evaluation block.
+
+- [x] **QUAL-01**: Layered backend (`src/handlers/` → `src/adapters/` → `src/domain/`; `src/errors/` as translation seam). Domain free of HTTP / Gemini concerns. Swapping the model provider is local to `adapters/gemini.ts`.
+- [x] **QUAL-02**: 96 Vitest unit tests across domain Zod schemas, Drive helpers (`extractFileId`, `sniffContentType`, parser pure functions), Gemini schema + status mapper, error-translation table, SPA API client (mocked fetch), and React components (`PersonTable`, `TranscriptBlock`, `AnalyzeForm` via user-event).
+- [x] **QUAL-03**: ESLint 9 (flat config) + Prettier + JSDoc on every exported symbol + TypeDoc generation (`npm run docs`).
+- [x] **QUAL-04**: GitHub Actions CI (`.github/workflows/ci.yml`) runs format → lint → type-check → test → build on every push and PR to `main`. Concurrency cancels in-flight runs on the same branch.
 
 ### Ship (SHIP)
 
-- [ ] **SHIP-01**: Public `*.workers.dev` URL with `GEMINI_API_KEY` set as a Wrangler secret in production
+- [ ] **SHIP-01**: Public Cloudflare URL with `GEMINI_API_KEY` set as a Wrangler secret — initial deploy live; auto-deploy via Cloudflare → GitHub on `main` push wired up (see `SETUP-CLOUDFLARE.md`)
 - [ ] **SHIP-02**: README covers (a) architecture decisions, (b) how AI tools were used during the build, (c) what would be done next with +5 hours, (d) per-file test result table for all 6 reference creatives
 - [ ] **SHIP-03**: All 6 reference creatives analysed end-to-end against the deployed URL; failures (if any) documented honestly in the README
 
@@ -41,8 +50,9 @@ Acknowledged but deferred — not in the test deadline scope. Captured for the R
 - **V2-02**: Confidence scores per person attribute
 - **V2-03**: Streaming response (transcript first, then person parameters)
 - **V2-04**: Server-side caching by Drive `fileId` (Workers KV) to avoid re-analysing the same creative
-- **V2-05**: A11y polish on the frontend (keyboard nav, screen reader labels, contrast tokens)
-- **V2-06**: Vitest unit tests for `extractFileId`, `sniffContentType`, prompt-output Zod validation
+- **V2-05**: Full WCAG 2.1 AA pass (we added `aria-live` and corrected `lang`; keyboard-only nav and contrast audit still pending)
+- **V2-06**: Retry-with-backoff on transient Gemini 5xx (3 of 6 files needed one manual retry during verification)
+- **V2-07**: Cross-platform integration test against live Gemini (current 96 unit tests are pure / mocked)
 
 ## Out of Scope
 
@@ -56,13 +66,13 @@ Explicitly excluded. Documented to prevent scope creep.
 | Custom video frame extraction | Assignment explicitly says Gemini handles this |
 | Persistent storage (DB / KV beyond optional cache) | Single-shot tool; no measurable MVP value |
 | Transcript translation | Assignment says return in original language |
-| Multi-language UI | English/Ukrainian in markup is enough for the test |
+| Multi-language UI | English markup is enough for the test |
 | Sentry / structured metrics | Over-engineering; `console.log` + `wrangler tail` is enough |
-| Vitest unit tests in v1 | 6 reference files act as the integration test inside the 5–6h budget |
+| E2E browser tests (Playwright) | Out of time budget; the 6 reference file pass against the deployed URL is the integration test |
 
 ## Traceability
 
-Which phases cover which requirements. Phase 0 is the setup work already shipped before formal planning.
+Which phases cover which requirements. Phase 0 is the setup work already shipped before formal planning. Phase 2.5 ("quality hardening") wraps the architectural refactor + tests + lint + CI work in one block.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
@@ -74,16 +84,20 @@ Which phases cover which requirements. Phase 0 is the setup work already shipped
 | ANL-03 | Phase 1 | Complete |
 | ANL-04 | Phase 1 | Complete |
 | ANL-05 | Phase 1 | Complete |
-| UI-01 | Phase 2 | Pending |
-| SHIP-01 | Phase 3 | Pending |
-| SHIP-02 | Phase 3 | Pending |
+| UI-01 | Phase 2 | Complete |
+| QUAL-01 | Phase 2.5 | Complete |
+| QUAL-02 | Phase 2.5 | Complete |
+| QUAL-03 | Phase 2.5 | Complete |
+| QUAL-04 | Phase 2.5 | Complete |
+| SHIP-01 | Phase 3 | In progress |
+| SHIP-02 | Phase 3 | In progress |
 | SHIP-03 | Phase 3 | Pending |
 
 **Coverage:**
-- v1 requirements: 12 total
-- Mapped to phases: 12
+- v1 requirements: 16 total (12 original + 4 QUAL added at Phase 2.5)
+- Mapped to phases: 16
 - Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-05-20*
-*Last updated: 2026-05-20 after initial definition*
+*Last updated: 2026-05-20 after Phase 2.5 (added QUAL category)*

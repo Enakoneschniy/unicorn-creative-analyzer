@@ -4,6 +4,8 @@ node_modules/
 .env
 .env.local
 dist/
+docs/
+coverage/
 *.log
 .DS_Store
 

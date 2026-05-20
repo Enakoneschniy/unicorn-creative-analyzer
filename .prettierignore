@@ -1,0 +1,8 @@
+node_modules
+dist
+.wrangler
+docs
+coverage
+package-lock.json
+.planning
+*.md

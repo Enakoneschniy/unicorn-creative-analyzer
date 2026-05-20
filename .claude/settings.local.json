@@ -37,7 +37,9 @@
       "Bash(git commit *)",
       "Bash(git branch *)",
       "Bash(chmod +x /tmp/seq-editor.sh)",
-      "Bash(GIT_SEQUENCE_EDITOR=/tmp/seq-editor.sh git rebase -i --root)"
+      "Bash(GIT_SEQUENCE_EDITOR=/tmp/seq-editor.sh git rebase -i --root)",
+      "Skill(gsd-code-review)",
+      "Skill(gsd-code-review:*)"
     ]
   }
 }

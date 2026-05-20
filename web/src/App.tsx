@@ -2,7 +2,8 @@ import { useState } from 'react';
 import { AnalyzeForm } from './AnalyzeForm';
 import { PersonTable } from './PersonTable';
 import { TranscriptBlock } from './TranscriptBlock';
-import type { AnalyzeResponse, AnalyzeError } from './types';
+import { fetchAnalyze, extractUserMessage } from './api';
+import type { AnalyzeResponse } from './types';
 
 type Status =
   | { kind: 'idle' }
@@ -16,23 +17,10 @@ export function App() {
   async function handleSubmit(url: string): Promise<void> {
     setStatus({ kind: 'loading' });
     try {
-      const response = await fetch('/api/analyze', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ url }),
-      });
-      const body = (await response.json()) as AnalyzeResponse | AnalyzeError;
-      if (!response.ok) {
-        const message =
-          'error' in body && typeof body.error === 'string'
-            ? body.error
-            : `HTTP ${response.status}`;
-        throw new Error(message);
-      }
-      setStatus({ kind: 'ok', data: body as AnalyzeResponse });
+      const response = await fetchAnalyze(url);
+      setStatus({ kind: 'ok', data: response });
     } catch (err) {
-      const message = err instanceof Error ? err.message : 'Unknown error';
-      setStatus({ kind: 'error', message });
+      setStatus({ kind: 'error', message: extractUserMessage(err) });
     }
   }
 

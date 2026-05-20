@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { AnalyzeForm } from './AnalyzeForm';
-import { PersonTable } from './PersonTable';
-import { TranscriptBlock } from './TranscriptBlock';
-import { fetchAnalyze, extractUserMessage } from './api';
+import { AnalyzeForm } from './components/AnalyzeForm';
+import { PersonTable } from './components/PersonTable';
+import { TranscriptBlock } from './components/TranscriptBlock';
+import { fetchAnalyze } from './api/client';
+import { extractUserMessage } from './api/errors';
 import type { AnalyzeResponse } from './types';
 
 type Status =
@@ -11,6 +12,13 @@ type Status =
   | { kind: 'error'; message: string }
   | { kind: 'ok'; data: AnalyzeResponse };
 
+/**
+ * Root SPA component — page layout, status state machine, and result rendering.
+ *
+ * State machine: `idle` → `loading` → (`ok` | `error`) → next submit returns to
+ * `loading`. The persistent `aria-live="polite"` status region announces
+ * loading and error transitions to screen readers.
+ */
 export function App() {
   const [status, setStatus] = useState<Status>({ kind: 'idle' });
 
@@ -33,17 +41,14 @@ export function App() {
           Creative <span className="accent">Analyzer*</span>
         </h1>
         <p>
-          Paste a public Google Drive URL of an ad creative — image or short
-          video — and get a structured analysis of the person in focus and the
-          spoken transcript. Powered by Gemini.
+          Paste a public Google Drive URL of an ad creative — image or short video — and
+          get a structured analysis of the person in focus and the spoken transcript.
+          Powered by Gemini.
         </p>
       </header>
 
       <section className="card" aria-label="Analyze a creative">
-        <AnalyzeForm
-          onSubmit={handleSubmit}
-          disabled={status.kind === 'loading'}
-        />
+        <AnalyzeForm onSubmit={handleSubmit} disabled={status.kind === 'loading'} />
 
         {/* why: persistent aria-live wrapper must exist from initial render so
             the browser registers it as a live region before content is injected.
@@ -73,9 +78,7 @@ export function App() {
 
           <details className="raw-details">
             <summary>Raw JSON</summary>
-            <pre className="raw-json">
-              {JSON.stringify(status.data, null, 2)}
-            </pre>
+            <pre className="raw-json">{JSON.stringify(status.data, null, 2)}</pre>
           </details>
         </section>
       )}

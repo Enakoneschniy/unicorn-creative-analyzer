@@ -1,10 +1,18 @@
 import { useState, type FormEvent } from 'react';
 
 interface Props {
+  /** Called with the trimmed URL on form submit (or pasted whitespace ignored). */
   onSubmit: (url: string) => void | Promise<void>;
+  /** When true, locks the input + button and shows "Analyzing…". */
   disabled?: boolean;
 }
 
+/**
+ * Pill-button form that collects a Google Drive URL and hands it to the parent.
+ *
+ * Owns its own input state (uncontrolled vs. parent) to keep the parent free
+ * of per-keystroke renders. Disabled state is driven from above.
+ */
 export function AnalyzeForm({ onSubmit, disabled = false }: Props) {
   const [url, setUrl] = useState('');
 

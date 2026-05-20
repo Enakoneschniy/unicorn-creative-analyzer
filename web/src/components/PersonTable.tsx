@@ -1,4 +1,4 @@
-import type { AnalyzeResponse } from './types';
+import type { AnalyzeResponse } from '../types';
 
 type Person = AnalyzeResponse['person'];
 
@@ -6,12 +6,18 @@ interface Props {
   person: Person;
 }
 
+/**
+ * Render the seven person attributes as a labelled table.
+ *
+ * Empty state — when `person` is `null` (no person in focus of the creative),
+ * renders a dashed-border explanatory paragraph instead of an empty table.
+ * Field-level `null` (e.g. cropped attribute) renders as an italic em-dash.
+ */
 export function PersonTable({ person }: Props) {
   if (!person) {
     return (
       <p className="empty-person">
-        No person in focus — the creative may be a product shot, scenery, or
-        text-only.
+        No person in focus — the creative may be a product shot, scenery, or text-only.
       </p>
     );
   }
@@ -38,7 +44,5 @@ export function PersonTable({ person }: Props) {
 }
 
 function formatLabel(key: string): string {
-  return key
-    .replace(/_/g, ' ')
-    .replace(/\b\w/g, (c) => c.toUpperCase());
+  return key.replace(/_/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 }

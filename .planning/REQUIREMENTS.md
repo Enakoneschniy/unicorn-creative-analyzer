@@ -15,11 +15,11 @@ Requirements for the test assessment deliverable. Each maps to roadmap phases.
 
 ### Analyze Pipeline (ANL)
 
-- [ ] **ANL-01**: `POST /api/analyze` accepts `{ url: string }`, validates with Zod, returns `{ person, transcript }` JSON
-- [ ] **ANL-02**: Single Gemini call (via Files API) returns both visual person parameters and audio transcript in one request
-- [ ] **ANL-03**: Gemini prompt enforces the assignment rules — analyse only the person *in focus*, ignore background figures and passers-by
-- [ ] **ANL-04**: Gemini returns `null` person when nobody is in frame; `null` transcript when no speech is present (image, music-only, silence); transcript in the original language for non-English
-- [ ] **ANL-05**: Gemini `responseSchema` and matching Zod schema lock the JSON shape to the 7 person parameters (placeholder until the customer confirms the exact list)
+- [x] **ANL-01**: `POST /api/analyze` accepts `{ url: string }`, validates with Zod, returns `{ person, transcript }` JSON
+- [x] **ANL-02**: Single Gemini call (via Files API) returns both visual person parameters and audio transcript in one request
+- [x] **ANL-03**: Gemini prompt enforces the assignment rules — analyse only the person *in focus*, ignore background figures and passers-by
+- [x] **ANL-04**: Gemini returns `null` person when nobody is in frame; `null` transcript when no speech is present (image, music-only, silence); transcript in the original language for non-English
+- [x] **ANL-05**: Gemini `responseSchema` and matching Zod schema lock the JSON shape to the 7 person parameters (placeholder until the customer confirms the exact list)
 
 ### Frontend (UI)
 
@@ -69,11 +69,11 @@ Which phases cover which requirements. Phase 0 is the setup work already shipped
 | DRIVE-01 | Phase 0 | Complete |
 | DRIVE-02 | Phase 0 | Complete |
 | DRIVE-03 | Phase 0 | Complete |
-| ANL-01 | Phase 1 | Pending |
-| ANL-02 | Phase 1 | Pending |
-| ANL-03 | Phase 1 | Pending |
-| ANL-04 | Phase 1 | Pending |
-| ANL-05 | Phase 1 | Pending |
+| ANL-01 | Phase 1 | Complete |
+| ANL-02 | Phase 1 | Complete |
+| ANL-03 | Phase 1 | Complete |
+| ANL-04 | Phase 1 | Complete |
+| ANL-05 | Phase 1 | Complete |
 | UI-01 | Phase 2 | Pending |
 | SHIP-01 | Phase 3 | Pending |
 | SHIP-02 | Phase 3 | Pending |

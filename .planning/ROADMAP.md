@@ -39,7 +39,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. For an image with no person, `person` is `null`; for an image or silent video, `transcript` is `null`
   4. For a video with speech, `transcript` contains the spoken text in the original language
   5. The Zod schema and Gemini `responseSchema` are defined once in `src/schema.ts` — updating a field name in one place propagates everywhere
-**Plans**: TBD
+**Plans**: 3 plans
+- [x] 01-01-PLAN.md — Schema single-source-of-truth (PERSON_FIELDS + Zod + geminiResponseSchema + SYSTEM_INSTRUCTION)
+- [x] 01-02-PLAN.md — Gemini client module (Files API upload + polling + generateContent + GeminiError)
+- [x] 01-03-PLAN.md — Wire into handleAnalyze + verify all 6 reference creatives end-to-end
 **Estimated effort**: ~1.5–2 hours
 **Key risks**: Gemini structured-output edge cases (null fields, mixed-language speech); Files API upload timeouts on large video files; exact 7 person-parameter names are placeholders until customer confirms — schema must be in one file, not inlined in the prompt
 
@@ -76,6 +79,6 @@ Decimal phases appear between their surrounding integers in numeric order.
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 0. Scaffold | -/- | Complete | 2026-05-20 |
-| 1. Analyze Pipeline | 0/TBD | Not started | - |
+| 1. Analyze Pipeline | 2/3 | In Progress|  |
 | 2. Frontend | 0/TBD | Not started | - |
 | 3. Ship | 0/TBD | Not started | - |

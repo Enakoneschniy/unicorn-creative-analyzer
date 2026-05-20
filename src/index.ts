@@ -1,6 +1,7 @@
 import type { Env } from './types';
 import { analyzeRequestSchema } from './schema';
 import { downloadFromDrive, DriveError } from './drive';
+import { analyzeWithGemini, GeminiError } from './gemini';
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
@@ -24,7 +25,7 @@ export default {
   },
 } satisfies ExportedHandler<Env>;
 
-async function handleAnalyze(request: Request, _env: Env): Promise<Response> {
+async function handleAnalyze(request: Request, env: Env): Promise<Response> {
   let raw: unknown;
   try {
     raw = await request.json();
@@ -39,18 +40,15 @@ async function handleAnalyze(request: Request, _env: Env): Promise<Response> {
 
   try {
     const file = await downloadFromDrive(parsed.data.url);
-    // Gemini call lands next step — for now expose download metadata so
-    // we can validate Drive handling on all 6 test URLs.
-    return Response.json({
-      status: 'downloaded',
-      mimeType: file.mimeType,
-      sizeBytes: file.sizeBytes,
-      fileName: file.fileName ?? null,
-      note: 'gemini analysis not yet implemented',
-    });
+    const result = await analyzeWithGemini(file, env.GEMINI_API_KEY);
+    return Response.json(result);
   } catch (err) {
     if (err instanceof DriveError) {
       console.warn('analyze.drive_error', { message: err.message, status: err.status });
+      return jsonError(err.status, err.message);
+    }
+    if (err instanceof GeminiError) {
+      console.warn('analyze.gemini_error', { message: err.message, status: err.status });
       return jsonError(err.status, err.message);
     }
     console.error('analyze.error', err);

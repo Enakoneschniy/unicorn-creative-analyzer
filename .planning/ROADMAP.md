@@ -2,7 +2,7 @@
 
 ## Overview
 
-Phase 0 delivered the Worker scaffold and Drive download (verified on all 6 reference creatives). Phases 1 and 2 wired Gemini into the analyze endpoint and built the React + Vite SPA. Phase 2.5 (inserted post-Phase 2) hardened the codebase — layered architecture, 96 unit tests, ESLint + Prettier, JSDoc + TypeDoc, GitHub Actions CI. Phase 3 (in progress) ships the deployable public URL and finalises the README. Hard deadline is 2026-05-22 EOD.
+Phase 0 delivered the Worker scaffold and Drive download (verified on all 6 reference creatives). Phases 1 and 2 wired Gemini into the analyze endpoint and built the React + Vite SPA. Phase 2.5 (inserted post-Phase 2) hardened the codebase — layered architecture, 114 unit + integration tests, ESLint + Prettier, JSDoc + TypeDoc, GitHub Actions CI. Phase 3 (in progress) ships the deployable public URL and finalises the README. Hard deadline is 2026-05-22 EOD.
 
 ## Phases
 
@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 0: Scaffold** — Worker scaffold + Drive download — Complete
 - [x] **Phase 1: Analyze Pipeline** — Gemini integration + POST /api/analyze endpoint — Complete
 - [x] **Phase 2: Frontend** — React + Vite SPA (form, table, transcript, error UX) — Complete
-- [x] **Phase 2.5: Quality Hardening (INSERTED)** — Layered architecture, 96 tests, lint, CI — Complete
+- [x] **Phase 2.5: Quality Hardening (INSERTED)** — Layered architecture, 114 tests, lint, CI — Complete
 - [ ] **Phase 3: Ship** — Auto-deploy via Cloudflare → GitHub, README, end-to-end test all 6 creatives against the deployed URL
 
 ## Phase Details
@@ -67,7 +67,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Requirements**: QUAL-01, QUAL-02, QUAL-03, QUAL-04
 **Success Criteria** (what must be TRUE):
   1. `src/` is organised in layers (`handlers/`, `domain/`, `adapters/`, `errors/`) with strict dependency flow; the domain layer compiles without touching HTTP or Gemini code
-  2. `npm test` passes 96 unit tests across domain, adapters, errors, api client, and React components
+  2. `npm test` passes 114 unit + integration tests across domain, adapters, handlers, errors, api client, and React components
   3. `npm run lint` and `npm run format:check` both exit clean on every file in `src/` and `web/src/`
   4. `.github/workflows/ci.yml` runs format → lint → type-check → test → build on push and PR
   5. `npm run docs` produces a TypeDoc site under `docs/`

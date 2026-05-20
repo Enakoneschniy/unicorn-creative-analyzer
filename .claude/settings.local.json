@@ -39,7 +39,13 @@
       "Bash(chmod +x /tmp/seq-editor.sh)",
       "Bash(GIT_SEQUENCE_EDITOR=/tmp/seq-editor.sh git rebase -i --root)",
       "Skill(gsd-code-review)",
-      "Skill(gsd-code-review:*)"
+      "Skill(gsd-code-review:*)",
+      "Bash(git mv *)",
+      "Bash(curl -sS https://unicorn-creative-analyzer.ceo-63e.workers.dev/api/health)",
+      "Bash(FILTER_BRANCH_SQUELCH_WARNING=1 git filter-branch -f --tree-filter ' *)",
+      "Bash(git checkout *)",
+      "Bash(GIT_SEQUENCE_EDITOR='perl -i -pe \"s/^pick ca92b71/edit ca92b71/\"' git rebase -i ca92b71^)",
+      "Bash(node __TRACKED_VAR__/.claude/get-shit-done/bin/gsd-tools.cjs generate-claude-md --output CLAUDE.md)"
     ]
   }
 }

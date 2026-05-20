@@ -26,7 +26,7 @@ Built as a paid technical assessment for Unicorn Pro — deliverables are a publ
 - ✓ **ANL-05**: Single-source `PERSON_FIELDS` const drives Zod + Gemini `responseSchema` + system instruction — Phase 1
 - ✓ **UI-01**: React 19 + Vite SPA renders person params as a table and transcript on a dark code surface; loading / error / empty / success states; raw JSON in a collapsible `<details>` — Phase 2
 - ✓ **QUAL-01**: Layered architecture (`handlers/` · `domain/` · `adapters/` · `errors/`) with strict dependency flow inward — Phase 2.5
-- ✓ **QUAL-02**: 96 Vitest unit tests covering domain Zod schemas, Drive helpers, Gemini schema/mappers, error translation, SPA API client + components — Phase 2.5
+- ✓ **QUAL-02**: 114 Vitest unit tests covering domain Zod schemas, Drive helpers, Gemini schema/mappers + adapter integration, handler integration, error translation, SPA API client + components — Phase 2.5
 - ✓ **QUAL-03**: ESLint 9 (flat config) + Prettier + JSDoc on every export + TypeDoc generation — Phase 2.5
 - ✓ **QUAL-04**: GitHub Actions verify pipeline (format → lint → type-check → test → build) on every push and PR to `main` — Phase 2.5
 

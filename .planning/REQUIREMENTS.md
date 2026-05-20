@@ -30,7 +30,7 @@ Requirements for the test assessment deliverable. Each maps to roadmap phases.
 Added during Phase 2.5 (quality hardening) — the project would not be shipped without these even though the assignment did not name them explicitly. They capture the "Senior thinking" evaluation block.
 
 - [x] **QUAL-01**: Layered backend (`src/handlers/` → `src/adapters/` → `src/domain/`; `src/errors/` as translation seam). Domain free of HTTP / Gemini concerns. Swapping the model provider is local to `adapters/gemini.ts`.
-- [x] **QUAL-02**: 96 Vitest unit tests across domain Zod schemas, Drive helpers (`extractFileId`, `sniffContentType`, parser pure functions), Gemini schema + status mapper, error-translation table, SPA API client (mocked fetch), and React components (`PersonTable`, `TranscriptBlock`, `AnalyzeForm` via user-event).
+- [x] **QUAL-02**: 114 Vitest unit + integration tests across domain Zod schemas, Drive helpers (`extractFileId`, `sniffContentType`, parser pure functions), Gemini schema + status mapper + `analyzeWithGemini` integration (fetch-mocked), handler integration (`handleAnalyze` end-to-end with fetch routing), error-translation table, SPA API client (mocked fetch), and React components (`PersonTable`, `TranscriptBlock`, `AnalyzeForm` via user-event).
 - [x] **QUAL-03**: ESLint 9 (flat config) + Prettier + JSDoc on every exported symbol + TypeDoc generation (`npm run docs`).
 - [x] **QUAL-04**: GitHub Actions CI (`.github/workflows/ci.yml`) runs format → lint → type-check → test → build on every push and PR to `main`. Concurrency cancels in-flight runs on the same branch.
 
@@ -52,7 +52,7 @@ Acknowledged but deferred — not in the test deadline scope. Captured for the R
 - **V2-04**: Server-side caching by Drive `fileId` (Workers KV) to avoid re-analysing the same creative
 - **V2-05**: Full WCAG 2.1 AA pass (we added `aria-live` and corrected `lang`; keyboard-only nav and contrast audit still pending)
 - **V2-06**: Retry-with-backoff on transient Gemini 5xx (3 of 6 files needed one manual retry during verification)
-- **V2-07**: Cross-platform integration test against live Gemini (current 96 unit tests are pure / mocked)
+- **V2-07**: Cross-platform integration test against live Gemini (current 114 unit + integration tests are pure / mocked)
 
 ## Out of Scope
 

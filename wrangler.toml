@@ -1,0 +1,15 @@
+name = "unicorn-creative-analyzer"
+main = "src/index.ts"
+compatibility_date = "2026-05-01"
+
+# why: Static Assets — single Worker serves both API and frontend.
+# One deploy, one URL, no CORS, no separate Pages project.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+# Secrets (set via `wrangler secret put GEMINI_API_KEY`):
+#   GEMINI_API_KEY — Google AI Studio API key
+# Local dev reads from .dev.vars (gitignored).
+[observability]
+enabled = true
